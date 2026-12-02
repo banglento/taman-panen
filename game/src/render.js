@@ -279,8 +279,9 @@ function drawBottomBar(ctx, state, now) {
     rr(ctx, x, y, 138, 66, 10);
     ctx.fill();
     if (selected) { ctx.strokeStyle = '#ffe66d'; ctx.lineWidth = 2; ctx.stroke(); }
-    drawPlant(ctx, id, 3, x + 26, y + 52, 0.8);
-    text(ctx, crop.name, x + 46, y + 16, 14, '#fff');
+    // Ikon tanaman kecil di sudut kanan atas kartu, supaya baris teks di bawahnya lega.
+    drawPlant(ctx, id, 3, x + 116, y + 22, 0.65);
+    text(ctx, crop.name, x + 14, y + 16, 14, '#fff');
     text(ctx, `${crop.seedCost} koin · ${crop.growDays} hari`, x + 14, y + 36, 11, '#cfe8c0');
     text(ctx, `${crop.points} poin · ×2 ${SEASONS.find((s) => s.bonus === id).name}`, x + 14, y + 52, 11, 'rgba(255,255,255,0.65)');
     hitZones.push({ x, y, w: 138, h: 66, action: 'crop', arg: id });
